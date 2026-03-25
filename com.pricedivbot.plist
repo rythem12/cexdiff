@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS LaunchAgent — 로그인 시 자동 시작, 크래시 시 자동 재시작.
+  install_service.sh 로 설치 / 제거.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.pricedivbot</string>
+
+    <!-- 실행할 명령: 절대 경로 python3 + main.py -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/gimjaemin/noname/price_diff_bot/main.py</string>
+    </array>
+
+    <!-- main.py가 상대경로로 .env, state.json을 찾도록 작업 디렉토리 지정 -->
+    <key>WorkingDirectory</key>
+    <string>/Users/gimjaemin/noname/price_diff_bot</string>
+
+    <!-- 로그인 시 자동 실행 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 프로세스가 종료되면 즉시 재시작 -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- stdout/stderr를 bot.log로 리디렉션 -->
+    <key>StandardOutPath</key>
+    <string>/Users/gimjaemin/noname/price_diff_bot/bot.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/gimjaemin/noname/price_diff_bot/bot.log</string>
+
+    <!-- PATH에 homebrew 경로 포함 (python3가 /usr/local/bin에 있는 경우 대비) -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+    </dict>
+</dict>
+</plist>

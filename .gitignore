@@ -1,0 +1,15 @@
+# Secrets — NEVER commit
+.env
+
+# Runtime artifacts
+state.json
+*.log
+*.pid
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+venv/
+.venv/
